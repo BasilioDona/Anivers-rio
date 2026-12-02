@@ -11,32 +11,31 @@
 :root{--pink:#ff7cae;--rose:#ffb6ce;--gold:#f7d99b;--bg:#120914}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#49213b 0%,#1d1021 42%,#0c0811 100%);background-size:100% 160%;animation:bgShift 18s ease-in-out infinite alternate;color:#fff5f8;font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
-@keyframes bgShift{to{background-position:0 100%}}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#49213b 0%,#1d1021 42%,#0c0811 100%);background-color:#120914;color:#fff5f8;font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
 button{font:inherit}
 #stars,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .star{position:absolute;width:3px;height:3px;background:#ffd9e7;border-radius:50%;opacity:.55;animation:twinkle 3s infinite ease-in-out}
 @keyframes twinkle{50%{opacity:.12;transform:scale(.6)}}
-.fheart{position:absolute;bottom:-40px;color:var(--pink);opacity:0;animation:floatUp linear infinite;filter:drop-shadow(0 0 8px #ff4f91)}
+.fheart{position:absolute;bottom:-40px;color:var(--pink);opacity:0;animation:floatUp linear infinite;will-change:transform}
 @keyframes floatUp{10%{opacity:.5}90%{opacity:.25}100%{transform:translate(var(--dx),-110vh) rotate(var(--rot));opacity:0}}
 main{position:relative;z-index:1}
 .screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:30px 18px;text-align:center}
-.panel{position:relative;width:min(100%,760px);padding:34px 22px;border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 25px 90px #0008;backdrop-filter:blur(9px);animation:panelIn 1s cubic-bezier(.2,.8,.2,1) both}
+.panel{position:relative;width:min(100%,760px);padding:34px 22px;border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 14px 40px #0007;animation:panelIn 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes panelIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
 .eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif}
 h1{font-size:clamp(42px,10vw,76px);line-height:1.02;margin:18px 0;color:#ffe0eb;text-shadow:0 0 30px #ff70a866}
-.shine{background:linear-gradient(100deg,#ffe0eb 20%,#fff 40%,#f7d99b 50%,#ffe0eb 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+.shine{background:linear-gradient(100deg,#ffe0eb 20%,#fff 40%,#f7d99b 50%,#ffe0eb 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3.5s linear 2}
 @keyframes shine{to{background-position:-250% 0}}
 h2{font-size:clamp(30px,7vw,48px);margin:10px 0 18px;color:#ffe0eb}
 p{font-size:clamp(16px,3.7vw,19px);line-height:1.75;color:#f5dce7}
-.heart{font-size:58px;display:inline-block;filter:drop-shadow(0 0 18px #ff4f91);animation:beat 1.3s infinite}
+.heart{font-size:58px;display:inline-block;text-shadow:0 0 18px #ff4f91;animation:beat 1.3s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
 .btn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(100deg,#ff7cae,#d94f88);color:white;font:bold 14px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 10px 30px #d94f8844;cursor:pointer;margin:10px 5px;transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn:active{transform:scale(.96)}
 .btn.pulse{animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #ff7cae88}70%{box-shadow:0 0 0 18px #ff7cae00}100%{box-shadow:0 0 0 0 #ff7cae00}}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:sweep 3.2s infinite}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:sweep 3.2s 2}
 @keyframes sweep{to{left:130%}}
 .btn.secondary{background:#ffffff12;border:1px solid #ffffff42;box-shadow:none}
 .btn.secondary::after{display:none}
@@ -72,7 +71,7 @@ p{font-size:clamp(16px,3.7vw,19px);line-height:1.75;color:#f5dce7}
 .letter{display:none;position:relative;text-align:left;background:repeating-linear-gradient(#fffaf0 0 33px,#e6cfd0 33px 34px);background-position:0 20px;color:#1f3b73;padding:30px 20px 24px 50px;border-radius:6px;box-shadow:0 15px 45px #0007,inset 0 0 40px #f3dcc255;transform:rotate(-.5deg);transform-origin:top;animation:letterIn .9s cubic-bezier(.2,.8,.2,1) both;font-family:'Caveat','Segoe Script','Bradley Hand','Comic Sans MS',cursive;cursor:pointer}
 .letter::before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:#e48f9a99}
 .letter.open{display:block}
-.letter p{margin:0 0 34px;color:#1f3b73;font-size:clamp(22px,5.4vw,26px);line-height:34px;min-height:34px;text-shadow:0 0 .7px #1f3b73;transform:rotate(-.15deg)}
+.letter p{margin:0 0 34px;color:#1f3b73;font-size:clamp(22px,5.4vw,26px);line-height:34px;min-height:34px;transform:rotate(-.15deg)}
 .letter p.cur::after{content:"✎";margin-left:4px;color:#a3305f;animation:blink .6s steps(1) infinite}
 .letter .signature{text-align:right;color:#a3305f;font-size:clamp(25px,6vw,30px);margin-bottom:0}
 .letter .signature{margin-bottom:0}
@@ -88,7 +87,7 @@ footer{padding:25px;color:#c9aab9;font:12px Arial,sans-serif;letter-spacing:.08e
 #yt{position:fixed;left:0;bottom:0;width:220px;height:124px;opacity:.01;z-index:-1;pointer-events:none;overflow:hidden}
 #yt iframe{width:100%;height:100%}
 h1.sm{font-size:clamp(34px,9vw,54px);margin:6px 0 8px}
-.bear{width:min(66vw,270px);height:auto;display:block;margin:14px auto 0;overflow:visible;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 22px #0006)}
+.bear{width:min(66vw,270px);height:auto;display:block;margin:14px auto 0;overflow:visible;animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .bear .head{transform-origin:150px 150px;animation:tilt 4.5s ease-in-out infinite}
 @keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
@@ -105,6 +104,12 @@ h1.sm{font-size:clamp(34px,9vw,54px);margin:6px 0 8px}
 .bar{height:10px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin:12px 0 8px;border:1px solid #ffffff20}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff7cae,#f7d99b)}
 .cdtxt{font:13px Arial,sans-serif;color:#e8c8d7}
+.confetti,.burst{will-change:transform}
+#stars,#hearts{contain:layout paint}
+.busy .fheart,.busy .star,.hid *{animation-play-state:paused!important}
+.lite #hearts{display:none}
+.lite .star,.lite .shine,.lite .heart,.lite .bear .head{animation:none}
+.lite .panel{box-shadow:none}
 @media(max-width:480px){.panel{padding:30px 17px}.photo img{height:230px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -169,9 +174,9 @@ h1.sm{font-size:clamp(34px,9vw,54px);margin:6px 0 8px}
     <h2 class="rv">Minha Princesa</h2>
     <p class="rv">Que o teu novo ciclo seja tão bonito quanto o teu sorriso.</p>
     <div class="gallery">
-      <div class="photo" style="--tilt:-3deg;--d:.1s"><img src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/jzsM3bLOg0-VQ5ziNKtEVXHW5PfTegLpLBw3vzD7g.webp" alt="Fotografia especial 1"><small>Um encanto só teu ♥</small></div>
-      <div class="photo" style="--tilt:2deg;--d:.35s"><img src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/AAMvbk3YM4-xp3qzsvmbjVg2ff7SMTeMb2uRgTDnq.webp" alt="Fotografia especial 2"><small>Um sorriso que ilumina</small></div>
-      <div class="photo" style="--tilt:-2deg;--d:.6s"><img src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6FPhN3lFDR-VNYa6WcfFLIc4rKFPx0axw4DqZz9gb.jpg" alt="Fotografia especial 3"><small>Hoje e sempre, especial</small></div>
+      <div class="photo" style="--tilt:-3deg;--d:.1s"><img loading="lazy" decoding="async" src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/jzsM3bLOg0-VQ5ziNKtEVXHW5PfTegLpLBw3vzD7g.webp" alt="Fotografia especial 1"><small>Um encanto só teu ♥</small></div>
+      <div class="photo" style="--tilt:2deg;--d:.35s"><img loading="lazy" decoding="async" src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/AAMvbk3YM4-xp3qzsvmbjVg2ff7SMTeMb2uRgTDnq.webp" alt="Fotografia especial 2"><small>Um sorriso que ilumina</small></div>
+      <div class="photo" style="--tilt:-2deg;--d:.6s"><img loading="lazy" decoding="async" src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6FPhN3lFDR-VNYa6WcfFLIc4rKFPx0axw4DqZz9gb.jpg" alt="Fotografia especial 3"><small>Hoje e sempre, especial</small></div>
     </div>
     <div class="message rv">
       <p>Minha Princesa, hoje o mundo celebra o dia em que nasceu alguém que tornou os meus dias mais bonitos. Quero que saibas o quanto és especial para mim e o quanto o teu sorriso ilumina a minha vida.</p>
@@ -201,30 +206,31 @@ h1.sm{font-size:clamp(34px,9vw,54px);margin:6px 0 8px}
 </section>
 <footer>Feito especialmente para ti · Com carinho ❤️</footer>
 </main>
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 /* ===== Música: Ed Sheeran - Perfect (vídeo oficial do YouTube, escondido) ===== */
 const VIDEO_ID='2Vv-BfVoq4g';
-let player=null,ytReady=false,wantPlay=false,playing=false;
+let player=null,ytReady=false,wantPlay=false,playing=false,mutedFallback=false,userPaused=false;
 function onYouTubeIframeAPIReady(){
   player=new YT.Player('ytPlayer',{
     width:'220',height:'124',videoId:VIDEO_ID,
     playerVars:Object.assign({playsinline:1,controls:0,disablekb:1,rel:0,loop:1,playlist:VIDEO_ID,enablejsapi:1},location.protocol.indexOf('http')===0?{origin:location.origin}:{}),
     events:{
-      onReady:()=>{ytReady=true;player.setVolume(85);if(wantPlay)player.playVideo();},
-      onStateChange:e=>setPlaying(e.data===YT.PlayerState.PLAYING),
+      onReady:()=>{ytReady=true;player.setVolume(85);player.playVideo();setTimeout(()=>checkAutoplay(0),1100);},
+      onStateChange:e=>setPlaying(e.data===YT.PlayerState.PLAYING&&!player.isMuted()),
+      onAutoplayBlocked:()=>checkAutoplay(9),
       onError:()=>musicProblem()
     }
   });
 }
+(function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;document.head.appendChild(t);})(); // carrega sem bloquear a página
 function musicProblem(){
   const m=location.protocol==='file:'?'Abre a página por um link (http/https), não como ficheiro local, para a música tocar.':'A música não arrancou. Toca em “Tocar música” ou abre no YouTube.';
   ['musicState','musicLabel'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=m;});
 }
 let unlocked=false;
 function musicHint(){const e=document.getElementById('musicState');if(e&&!playing)e.textContent='Toca no ecrã para ativar a música 🎶';}
-function unlockMusic(){if(unlocked)return;unlocked=true;playMusic();}
-['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,unlockMusic,{passive:true}));
+function unlockMusic(){if(playing||userPaused)return;playMusic();}
+['pointerup','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockMusic,{passive:true}));
 function setPlaying(on){
   playing=on;
   if(on){unlocked=true;const m=document.getElementById('musicState');if(m)m.textContent='';}
@@ -233,18 +239,37 @@ function setPlaying(on){
   if(eq)eq.classList.toggle('on',on);
   if(btn)btn.textContent=on?'⏸ Pausar música':'▶ Tocar música';
 }
-function playMusic(){wantPlay=true;if(ytReady)player.playVideo();}
-function stopMusic(){wantPlay=false;if(ytReady){player.pauseVideo();player.seekTo(0);}}
+// Se o navegador bloquear o som, a música começa MUDA e ganha som no primeiro toque
+function checkAutoplay(i){
+  if(!ytReady||playing||userPaused||mutedFallback)return;
+  const st=player.getPlayerState();
+  if(st===3&&i<4){setTimeout(()=>checkAutoplay(i+1),900);return;}   // ainda a carregar
+  player.mute();player.playVideo();mutedFallback=true;
+}
+function playMusic(){
+  wantPlay=true;
+  if(!ytReady)return;
+  if(mutedFallback){mutedFallback=false;player.seekTo(0);player.unMute();player.setVolume(85);}
+  player.playVideo();
+}
+function stopMusic(){wantPlay=false;userPaused=false;mutedFallback=false;if(ytReady){player.pauseVideo();player.seekTo(0);}}
 
 (function(){
   function init(){
     const $=id=>document.getElementById(id);
+    const lite=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||4)<=2;
+    if(lite)document.body.classList.add('lite');
+    document.addEventListener('visibilitychange',()=>document.body.classList.toggle('hid',document.hidden));
+    // se a página estiver lenta (poucos fps), liga o modo leve sozinha
+    let fr=0,t0=0;
+    function samp(t){if(!t0)t0=t;fr++;if(t-t0<1500)requestAnimationFrame(samp);else if(fr/((t-t0)/1000)<42)document.body.classList.add('lite');}
+    setTimeout(()=>requestAnimationFrame(samp),1200);
     // estrelas
     const sl=$('stars');
-    for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sl.appendChild(s);}
+    for(let i=0;i<(lite?20:32);i++){const s=document.createElement('i');s.className='star';if(i%3)s.style.animation='none';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sl.appendChild(s);}
     // corações a flutuar
     const hl=$('hearts');
-    for(let i=0;i<14;i++){
+    for(let i=0;i<(lite?0:8);i++){
       const h=document.createElement('span');h.className='fheart';h.textContent=['♥','♡','❤'][i%3];
       h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*22)+'px';
       h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.setProperty('--rot',(Math.random()*60-30)+'deg');
@@ -253,7 +278,7 @@ function stopMusic(){wantPlay=false;if(ytReady){player.pauseVideo();player.seekT
     }
     // toque deixa corações
     function burst(x,y){
-      for(let i=0;i<7;i++){
+      for(let i=0;i<5;i++){
         const b=document.createElement('span');b.className='burst';b.textContent='♥';
         b.style.left=x+'px';b.style.top=y+'px';b.style.color=['#ff7cae','#f7d99b','#ffb6ce'][i%3];
         const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
@@ -261,7 +286,7 @@ function stopMusic(){wantPlay=false;if(ytReady){player.pauseVideo();player.seekT
         document.body.appendChild(b);setTimeout(()=>b.remove(),950);
       }
     }
-    document.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
+    let lastB=0;document.addEventListener('pointerdown',e=>{const n=Date.now();if(n-lastB<150)return;lastB=n;burst(e.clientX,e.clientY);});
 
     let timer=null;
     function show(id){
@@ -269,7 +294,7 @@ function stopMusic(){wantPlay=false;if(ytReady){player.pauseVideo();player.seekT
       window.scrollTo(0,0);
     }
     function confetti(){
-      for(let i=0;i<110;i++){
+      const N=document.body.classList.contains('lite')?26:44;for(let i=0;i<N;i++){
         const c=document.createElement('i');c.className='confetti';
         c.style.left=Math.random()*100+'vw';
         c.style.setProperty('--dx',(Math.random()*160-80)+'px');
@@ -322,13 +347,13 @@ function stopMusic(){wantPlay=false;if(ytReady){player.pauseVideo();player.seekT
       },1000);
     }
     setTimeout(begin,700); // abre a surpresa sozinha ao entrar
-    $('musicBtn').addEventListener('click',()=>{playing?(wantPlay=false,player.pauseVideo()):playMusic();});
+    $('musicBtn').addEventListener('click',()=>{if(playing){userPaused=true;wantPlay=false;player.pauseVideo();}else{userPaused=false;playMusic();}});
     let wt=null;
     const letter=$('loveLetter'),lps=[...letter.querySelectorAll('p')];
     lps.forEach(p=>p.dataset.full=p.textContent);
-    function finishLetter(){clearInterval(wt);wt=null;lps.forEach(p=>{p.textContent=p.dataset.full;p.classList.remove('cur');});}
+    function finishLetter(){clearInterval(wt);wt=null;document.body.classList.remove('busy');lps.forEach(p=>{p.textContent=p.dataset.full;p.classList.remove('cur');});}
     function writeLetter(){
-      clearInterval(wt);lps.forEach(p=>{p.textContent='';p.classList.remove('cur');});
+      clearInterval(wt);document.body.classList.add('busy');lps.forEach(p=>{p.textContent='';p.classList.remove('cur');});
       let pi=0,ci=0,pause=0;
       wt=setInterval(()=>{
         if(pause>0){pause--;return;}
