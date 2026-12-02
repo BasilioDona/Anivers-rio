@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b19">
+<title>Para Minha Princesa ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff7cae;--rose:#ffb6ce;--gold:#f7d99b;--bg:#120914}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#49213b 0%,#1d1021 42%,#0c0811 100%);background-size:100% 160%;animation:bgShift 18s ease-in-out infinite alternate;color:#fff5f8;font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+@keyframes bgShift{to{background-position:0 100%}}
+button{font:inherit}
+#stars,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;background:#ffd9e7;border-radius:50%;opacity:.55;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.12;transform:scale(.6)}}
+.fheart{position:absolute;bottom:-40px;color:var(--pink);opacity:0;animation:floatUp linear infinite;filter:drop-shadow(0 0 8px #ff4f91)}
+@keyframes floatUp{10%{opacity:.5}90%{opacity:.25}100%{transform:translate(var(--dx),-110vh) rotate(var(--rot));opacity:0}}
+main{position:relative;z-index:1}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:30px 18px;text-align:center}
+.panel{position:relative;width:min(100%,760px);padding:34px 22px;border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 25px 90px #0008;backdrop-filter:blur(9px);animation:panelIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif}
+h1{font-size:clamp(42px,10vw,76px);line-height:1.02;margin:18px 0;color:#ffe0eb;text-shadow:0 0 30px #ff70a866}
+.shine{background:linear-gradient(100deg,#ffe0eb 20%,#fff 40%,#f7d99b 50%,#ffe0eb 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+h2{font-size:clamp(30px,7vw,48px);margin:10px 0 18px;color:#ffe0eb}
+p{font-size:clamp(16px,3.7vw,19px);line-height:1.75;color:#f5dce7}
+.heart{font-size:58px;display:inline-block;filter:drop-shadow(0 0 18px #ff4f91);animation:beat 1.3s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.btn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(100deg,#ff7cae,#d94f88);color:white;font:bold 14px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 10px 30px #d94f8844;cursor:pointer;margin:10px 5px;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:active{transform:scale(.96)}
+.btn.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff7cae88}70%{box-shadow:0 0 0 18px #ff7cae00}100%{box-shadow:0 0 0 0 #ff7cae00}}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:sweep 3.2s infinite}
+@keyframes sweep{to{left:130%}}
+.btn.secondary{background:#ffffff12;border:1px solid #ffffff42;box-shadow:none}
+.btn.secondary::after{display:none}
+.hidden{display:none!important}
+#count{font-size:clamp(70px,20vw,130px);color:var(--gold);text-shadow:0 0 35px #f7d99b77;display:inline-block}
+#count.tick{animation:tick .9s ease both}
+@keyframes tick{0%{transform:scale(2.2);opacity:0}40%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.8}}
+#birthday{padding-top:70px;padding-bottom:70px}
+.typed{min-height:1.1em}
+.typed::after{content:"|";margin-left:2px;color:var(--pink);-webkit-text-fill-color:var(--pink);animation:blink .8s steps(1) infinite}
+.typed.done::after{display:none}
+@keyframes blink{50%{opacity:0}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:28px auto;max-width:680px}
+.photo{padding:9px 9px 15px;background:#fff;color:#573347;border-radius:8px;box-shadow:0 14px 30px #0007;transform:rotate(var(--tilt));transition:.3s;opacity:0}
+.photo.in{animation:drop .9s cubic-bezier(.2,1.2,.3,1) both;animation-delay:var(--d)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(calc(var(--tilt)*4)) scale(.8)}to{opacity:1;transform:rotate(var(--tilt))}}
+.photo.in:hover{animation:none;opacity:1;transform:rotate(0) translateY(-7px) scale(1.04)}
+.photo img{width:100%;height:250px;object-fit:cover;display:block;border-radius:3px}
+.photo small{display:block;padding-top:10px;font:italic 14px Georgia,serif}
+.music-box{margin:24px auto 0;max-width:440px}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px;vertical-align:middle;margin-right:8px}
+.eq i{width:4px;background:var(--pink);border-radius:2px;height:5px}
+.eq.on i{animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.4s!important}.eq i:nth-child(4){animation-delay:.1s!important}
+@keyframes eq{50%{height:20px}}
+#musicState2{font:13px Arial,sans-serif;color:#e8c8d7;margin:0 0 6px}
+.music-box small{font:11px Arial,sans-serif;display:block;color:#c9aab9;margin-top:6px}
+.music-box a{color:var(--rose)}
+.message{max-width:620px;margin:25px auto;padding:24px;border-top:1px solid #ffffff30;border-bottom:1px solid #ffffff30}
+.letter-wrap{max-width:620px;margin:30px auto 10px}
+.letter{display:none;position:relative;text-align:left;background:repeating-linear-gradient(#fffaf0 0 33px,#e6cfd0 33px 34px);background-position:0 20px;color:#1f3b73;padding:30px 20px 24px 50px;border-radius:6px;box-shadow:0 15px 45px #0007,inset 0 0 40px #f3dcc255;transform:rotate(-.5deg);transform-origin:top;animation:letterIn .9s cubic-bezier(.2,.8,.2,1) both;font-family:'Caveat','Segoe Script','Bradley Hand','Comic Sans MS',cursive;cursor:pointer}
+.letter::before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:#e48f9a99}
+.letter.open{display:block}
+.letter p{margin:0 0 34px;color:#1f3b73;font-size:clamp(22px,5.4vw,26px);line-height:34px;min-height:34px;text-shadow:0 0 .7px #1f3b73;transform:rotate(-.15deg)}
+.letter p.cur::after{content:"✎";margin-left:4px;color:#a3305f;animation:blink .6s steps(1) infinite}
+.letter .signature{text-align:right;color:#a3305f;font-size:clamp(25px,6vw,30px);margin-bottom:0}
+.hint{font:11px Arial,sans-serif;color:#b78a9b;text-align:center;margin:8px 0 0}
+@keyframes letterIn{from{opacity:0;transform:perspective(600px) rotateX(-70deg) scaleY(.4)}to{opacity:1;transform:none}}
+@keyframes lineIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+footer{padding:25px;color:#c9aab9;font:12px Arial,sans-serif;letter-spacing:.08em;text-align:center}
+.confetti{position:fixed;top:-15px;width:8px;height:13px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx,0),110vh) rotate(760deg);opacity:.1}}
+.burst{position:fixed;z-index:6;pointer-events:none;font-size:18px;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--bx),var(--by)) scale(.4);opacity:0}}
+#yt{position:fixed;left:0;bottom:0;width:220px;height:124px;opacity:.01;z-index:-1;pointer-events:none;overflow:hidden}
+#yt iframe{width:100%;height:100%}
+@media(max-width:480px){.panel{padding:30px 17px}.photo img{height:230px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="hearts"></div>
+<div id="yt"><div id="ytPlayer"></div></div>
+<main>
+<section class="screen" id="welcome">
+  <div class="panel">
+    <div class="eyebrow">Uma surpresa preparada com carinho</div>
+    <div class="heart">♥</div>
+    <h1 class="shine">Minha Princesa</h1>
+    <p>Hoje é um dia especial… e há uma pequena surpresa à tua espera.</p>
+    <button class="btn pulse" id="openBtn">Abrir a minha surpresa ✨</button>
+    <div id="musicState" style="font:12px Arial,sans-serif;color:#e8c8d7">Toca no botão para começar — a música começa logo a seguir 🎶</div>
+  </div>
+</section>
+
+<section class="screen hidden" id="countdown">
+  <div class="panel">
+    <div class="eyebrow">Prepara o coração</div>
+    <div id="count">3</div>
+    <p>Porque hoje celebramos alguém muito especial…</p>
+  </div>
+</section>
+
+<section class="screen hidden" id="birthday">
+  <div class="panel">
+    <div class="eyebrow">O teu dia chegou</div>
+    <div class="heart">♥</div>
+    <h1 class="shine typed" id="typedTitle" data-text="Feliz Aniversário!"></h1>
+    <h2 class="rv">Minha Princesa</h2>
+    <p class="rv">Que o teu novo ciclo seja tão bonito quanto o teu sorriso.</p>
+    <div class="gallery">
+      <div class="photo" style="--tilt:-3deg;--d:.1s"><img src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/jzsM3bLOg0-VQ5ziNKtEVXHW5PfTegLpLBw3vzD7g.webp" alt="Fotografia especial 1"><small>Um encanto só teu ♥</small></div>
+      <div class="photo" style="--tilt:2deg;--d:.35s"><img src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/AAMvbk3YM4-xp3qzsvmbjVg2ff7SMTeMb2uRgTDnq.webp" alt="Fotografia especial 2"><small>Um sorriso que ilumina</small></div>
+      <div class="photo" style="--tilt:-2deg;--d:.6s"><img src="https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6FPhN3lFDR-VNYa6WcfFLIc4rKFPx0axw4DqZz9gb.jpg" alt="Fotografia especial 3"><small>Hoje e sempre, especial</small></div>
+    </div>
+    <div class="message rv">
+      <p>Minha Princesa, hoje o mundo celebra o dia em que nasceu alguém que tornou os meus dias mais bonitos. Quero que saibas o quanto és especial para mim e o quanto o teu sorriso ilumina a minha vida.</p>
+      <p>Desejo que este novo capítulo te traga paz, saúde, conquistas e sonhos realizados. Que nunca te faltem motivos para sorrir e que a vida te devolva em dobro todo o carinho e a luz que espalhas.</p>
+      <p>Se pudesse escolher um presente para ti, seria a capacidade de te veres com os meus olhos, só para perceberes o quanto és maravilhosa. Feliz aniversário, meu amor. Que eu possa continuar a celebrar muitos momentos bonitos ao teu lado.</p>
+      <h2 style="font-size:30px">Com todo o meu amor, ❤️</h2>
+    </div>
+    <div class="letter-wrap rv">
+      <button class="btn" id="letterBtn" aria-expanded="false">Abrir a minha carta para ti 💌</button>
+      <article class="letter" id="loveLetter" title="Toca para ver tudo de uma vez">
+        <p>Minha Princesa,</p>
+        <p>Hoje queria encontrar as palavras perfeitas para te dizer o quanto és importante para mim. Talvez elas não existam, mas quero tentar: a tua presença torna os meus dias mais leves, o teu sorriso traz alegria ao meu coração e cada momento contigo ganha um significado especial.</p>
+        <p>No teu aniversário, desejo-te muito mais do que presentes. Desejo-te saúde, tranquilidade, coragem para conquistares os teus sonhos e mil razões para seres feliz. Que a vida seja generosa contigo e que nunca te esqueças de como és preciosa.</p>
+        <p>Não prometo que todos os dias serão perfeitos, mas prometo valorizar os momentos, cuidar do carinho que nos une e continuar a escolher-te com sinceridade. Obrigado por seres tu.</p>
+        <p>Feliz aniversário, meu amor. Que este seja o começo de um ano maravilhoso.</p>
+        <p class="signature">Com todo o meu carinho e amor, ❤️</p>
+      </article>
+    </div>
+    <div class="music-box rv">
+      <p id="musicState2"><span class="eq" id="eq"><i></i><i></i><i></i><i></i></span><span id="musicLabel">A nossa música: Ed Sheeran — Perfect</span></p>
+      <button class="btn secondary" id="musicBtn">⏸ Pausar música</button>
+      <small>Se não ouvires nada, toca em “Tocar música”. <a href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Abrir no YouTube</a></small>
+    </div>
+    <button class="btn secondary" id="replayBtn">Ver a surpresa novamente</button>
+  </div>
+</section>
+<footer>Feito especialmente para ti · Com carinho ❤️</footer>
+</main>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+/* ===== Música: Ed Sheeran - Perfect (vídeo oficial do YouTube, escondido) ===== */
+const VIDEO_ID='2Vv-BfVoq4g';
+let player=null,ytReady=false,wantPlay=false,playing=false;
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('ytPlayer',{
+    width:'220',height:'124',videoId:VIDEO_ID,
+    playerVars:Object.assign({playsinline:1,controls:0,disablekb:1,rel:0,loop:1,playlist:VIDEO_ID,enablejsapi:1},location.protocol.indexOf('http')===0?{origin:location.origin}:{}),
+    events:{
+      onReady:()=>{ytReady=true;player.setVolume(85);if(wantPlay)player.playVideo();},
+      onStateChange:e=>setPlaying(e.data===YT.PlayerState.PLAYING),
+      onError:()=>musicProblem()
+    }
+  });
+}
+function musicProblem(){
+  const m=location.protocol==='file:'?'Abre a página por um link (http/https), não como ficheiro local, para a música tocar.':'A música não arrancou. Toca em “Tocar música” ou abre no YouTube.';
+  ['musicState','musicLabel'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=m;});
+}
+function setPlaying(on){
+  playing=on;
+  if(on){const l=document.getElementById('musicLabel');if(l)l.textContent='A nossa música: Ed Sheeran — Perfect';}
+  const eq=document.getElementById('eq'),btn=document.getElementById('musicBtn');
+  if(eq)eq.classList.toggle('on',on);
+  if(btn)btn.textContent=on?'⏸ Pausar música':'▶ Tocar música';
+}
+function playMusic(){wantPlay=true;if(ytReady)player.playVideo();}
+function stopMusic(){wantPlay=false;if(ytReady){player.pauseVideo();player.seekTo(0);}}
+
+(function(){
+  function init(){
+    const $=id=>document.getElementById(id);
+    // estrelas
+    const sl=$('stars');
+    for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sl.appendChild(s);}
+    // corações a flutuar
+    const hl=$('hearts');
+    for(let i=0;i<14;i++){
+      const h=document.createElement('span');h.className='fheart';h.textContent=['♥','♡','❤'][i%3];
+      h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*22)+'px';
+      h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.setProperty('--rot',(Math.random()*60-30)+'deg');
+      h.style.animationDuration=(9+Math.random()*9)+'s';h.style.animationDelay=(-Math.random()*14)+'s';
+      hl.appendChild(h);
+    }
+    // toque deixa corações
+    function burst(x,y){
+      for(let i=0;i<7;i++){
+        const b=document.createElement('span');b.className='burst';b.textContent='♥';
+        b.style.left=x+'px';b.style.top=y+'px';b.style.color=['#ff7cae','#f7d99b','#ffb6ce'][i%3];
+        const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
+        b.style.setProperty('--bx',Math.cos(a)*d+'px');b.style.setProperty('--by',Math.sin(a)*d-20+'px');
+        document.body.appendChild(b);setTimeout(()=>b.remove(),950);
+      }
+    }
+    document.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
+
+    let timer=null;
+    function show(id){
+      ['welcome','countdown','birthday'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+      window.scrollTo(0,0);
+    }
+    function confetti(){
+      for(let i=0;i<110;i++){
+        const c=document.createElement('i');c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.setProperty('--dx',(Math.random()*160-80)+'px');
+        c.style.background=['#ff7cae','#f7d99b','#fff0f5','#d98cff'][i%4];
+        c.style.borderRadius=i%3?'2px':'50%';
+        c.style.animationDuration=(3+Math.random()*3)+'s';
+        c.style.animationDelay=Math.random()*1.5+'s';
+        document.body.appendChild(c);setTimeout(()=>c.remove(),7500);
+      }
+    }
+    // revelações em cascata + título a escrever
+    let io=null;
+    function setupReveal(){
+      document.querySelectorAll('.rv,.photo').forEach(e=>e.classList.remove('in'));
+      if(io)io.disconnect();
+      io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.2});
+      document.querySelectorAll('.rv,.photo').forEach(e=>io.observe(e));
+    }
+    function typeTitle(){
+      const t=$('typedTitle'),txt=t.dataset.text;t.textContent='';t.classList.remove('done');
+      let i=0;const iv=setInterval(()=>{t.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(iv);t.classList.add('done');}},85);
+    }
+    function begin(){
+      show('countdown');
+      playMusic(); // no mesmo toque do utilizador, para o navegador permitir o som
+      setTimeout(()=>{if(!playing)musicProblem();},3500);
+      let n=3;const c=$('count');
+      function tick(){c.textContent=n>0?String(n):'♥';c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');}
+      tick();
+      clearInterval(timer);
+      timer=setInterval(()=>{
+        n--;tick();
+        if(n<=0){clearInterval(timer);timer=null;setTimeout(()=>{show('birthday');confetti();typeTitle();setupReveal();},700);}
+      },900);
+    }
+    $('openBtn').addEventListener('click',begin);
+    $('musicBtn').addEventListener('click',()=>{playing?(wantPlay=false,player.pauseVideo()):playMusic();});
+    let wt=null;
+    const letter=$('loveLetter'),lps=[...letter.querySelectorAll('p')];
+    lps.forEach(p=>p.dataset.full=p.textContent);
+    function finishLetter(){clearInterval(wt);wt=null;lps.forEach(p=>{p.textContent=p.dataset.full;p.classList.remove('cur');});}
+    function writeLetter(){
+      clearInterval(wt);lps.forEach(p=>{p.textContent='';p.classList.remove('cur');});
+      let pi=0,ci=0,pause=0;
+      wt=setInterval(()=>{
+        if(pause>0){pause--;return;}
+        const p=lps[pi];if(!p){finishLetter();return;}
+        if(ci===0){lps.forEach(x=>x.classList.remove('cur'));p.classList.add('cur');p.scrollIntoView({behavior:'smooth',block:'center'});}
+        const full=p.dataset.full;p.textContent=full.slice(0,++ci);
+        if(ci>=full.length){pi++;ci=0;pause=12;}
+      },26);
+    }
+    letter.addEventListener('click',()=>{if(wt)finishLetter();});
+    $('letterBtn').addEventListener('click',()=>{
+      const b=$('letterBtn'),o=!letter.classList.contains('open');
+      letter.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));
+      b.textContent=o?'Fechar a minha carta 💗':'Abrir a minha carta para ti 💌';
+      if(o)writeLetter();else finishLetter();
+    });
+    $('replayBtn').addEventListener('click',()=>{
+      clearInterval(timer);timer=null;stopMusic();
+      show('welcome');
+      finishLetter();$('loveLetter').classList.remove('open');
+      $('letterBtn').textContent='Abrir a minha carta para ti 💌';
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
